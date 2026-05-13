@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tek Pay Platform Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    h1 { margin-bottom: 8px; }
+    nav { margin-bottom: 16px; }
+    nav button { margin-right: 8px; padding: 6px 12px; }
+    .view { display: none; margin-top: 8px; }
+    .view.active { display: block; }
+    .panel { border: 1px solid #ccc; padding: 12px; border-radius: 4px; margin-bottom: 12px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+    th, td { border: 1px solid #ddd; padding: 4px 6px; font-size: 13px; }
+    th { background-color: #f5f5f5; }
+    input[type="number"] { width: 60px; }
+    .small-input { width: 140px; }
+    #log { margin-top: 12px; font-size: 12px; background: #f9f9f9; border: 1px solid #eee; padding: 8px; max-height: 140px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Tek Pay Platform Demo</h1>
+  <nav>
+    <button data-view="terminal-view">Terminal Ordering</button>
+    <button data-view="service-view">Service Payments</button>
+    <button data-view="notifications-view">Notifications</button>
+  </nav>
+
+  <section id="terminal-view" class="view active">
+    <div class="panel">
+      <h2>Terminal Ordering</h2>
+      <div>
+        <label for="terminalSelect">Terminal:</label>
+        <select id="terminalSelect"></select>
+        <button id="refreshTerminalsBtn">Refresh terminals</button>
+      </div>
+      <div style="margin-top:8px;">
+        <strong>Products</strong>
+        <button id="refreshProductsBtn" style="margin-left:8px;">Refresh products</button>
+        <table id="productTable">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button id="createOrderBtn" style="margin-top:8px;">Create Order</button>
+        <button id="proceedToPaymentBtn" style="margin-top:8px;" disabled>Proceed to Payment &amp; Pay</button>
+      </div>
+      <div id="terminalOrderSummary" style="margin-top:8px; font-size:13px;"></div>
+      <div id="terminalPaymentSummary" style="margin-top:8px; font-size:13px;"></div>
+    </div>
+  </section>
+
+  <section id="service-view" class="view">
+    <div class="panel">
+      <h2>Service / Parts Payments</h2>
+      <button id="refreshServiceOrdersBtn">Load pending service orders</button>
+      <table id="serviceOrdersTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Description</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="servicePaymentSummary" style="margin-top:8px; font-size:13px;"></div>
+    </div>
+  </section>
+
+  <section id="notifications-view" class="view">
+    <div class="panel">
+      <h2>Notifications</h2>
+      <button id="refreshNotificationsBtn">Refresh notifications</button>
+      <table id="notificationsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Channel</th>
+            <th>Title</th>
+            <th>Message</th>
+            <th>Created At</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Send SMS Demo</h3>
+      <div>
+        <label>Phone:</label>
+        <input id="smsPhone" class="small-input" placeholder="+1-555-123-4567" />
+      </div>
+      <div style="margin-top:6px;">
+        <label>Message:</label>
+        <input id="smsMessage" class="small-input" placeholder="Hello from Tek Pay" />
+      </div>
+      <button id="sendSmsBtn" style="margin-top:8px;">Send SMS demo</button>
+      <div id="smsResult" style="margin-top:8px; font-size:13px;"></div>
+    </div>
+  </section>
+
+  <pre id="log"></pre>
+
+	  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+	  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,6 @@
+com/tekpay/platform/ServiceOrderControllerTest.class
+com/tekpay/platform/TekPayPlatformApplicationTests.class
+com/tekpay/platform/TerminalControllerTest.class
+com/tekpay/platform/PaymentControllerTest.class
+com/tekpay/platform/OrderRepositoryTest.class
+com/tekpay/platform/NotificationControllerTest.class

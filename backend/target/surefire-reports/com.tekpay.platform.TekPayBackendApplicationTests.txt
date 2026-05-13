@@ -1,0 +1,7 @@
+-------------------------------------------------------------------------------
+Test set: com.tekpay.platform.TekPayBackendApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.093 s <<< FAILURE! - in com.tekpay.platform.TekPayBackendApplicationTests
+com.tekpay.platform.TekPayBackendApplicationTests  Time elapsed: 0.093 s  <<< ERROR!
+java.lang.IllegalStateException: Found multiple @SpringBootConfiguration annotated classes [Generic bean: class [com.tekpay.platform.TekPayBackendApplication]; scope=; abstract=false; lazyInit=null; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null; defined in file [/Users/hrishitas/workspace/Tekion-Workspace/tek-pay-platform/backend/target/classes/com/tekpay/platform/TekPayBackendApplication.class], Generic bean: class [com.tekpay.platform.TekPayPlatformApplication]; scope=; abstract=false; lazyInit=null; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null; defined in file [/Users/hrishitas/workspace/Tekion-Workspace/tek-pay-platform/backend/target/classes/com/tekpay/platform/TekPayPlatformApplication.class]]
+
